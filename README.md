@@ -10,6 +10,15 @@ to move bikes to the right stations before the riders arrive.
 - **Headline metric:** skill, how much better the model is than the forecast anyone could make without one: "the same
   hour last week". A skill of 0.20 means the model's average miss is 20% smaller.
 
+## How to run it
+
+```bash
+pip install -r requirements.txt
+python -m pytest             # run the tests
+python -m src.train          # train the model
+python -m src.evaluate       # print the metrics
+```
+
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
 ## Team
