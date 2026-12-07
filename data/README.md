@@ -25,3 +25,8 @@ Two things to keep in mind:
   checks this).
 - The weather columns are the weather that actually happened that hour. To forecast tomorrow you would feed in a
   weather forecast instead.
+
+Source: the Bike Sharing dataset in the UCI Machine Learning Repository, doi:10.24432/C5W894 (licence CC BY 4.0).
+Credit: Fanaee-T, H. and Gama, J. (2013), "Event labeling combining ensemble detectors and background knowledge",
+Progress in Artificial Intelligence, doi:10.1007/s13748-013-0040-3. Columns renamed and converted to °C and % for
+this project.
