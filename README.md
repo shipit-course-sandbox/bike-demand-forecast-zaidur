@@ -52,3 +52,10 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried without the holiday group: skill 0.1881, a little worse.
 - Tried alpha 3.0: skill 0.2004, slightly better than the baseline.
 - Tried without the month for a simpler model.
+
+## How CI/CD works
+
+1. **Pull request → CI:** tests, train, evaluate, a comment with the metrics on the PR, then the **quality gate**: the job fails if the skill is below `quality_gate.min_skill`.
+2. **Merge to `main` → CD:** train, export `model.json`, deploy `web/` to GitHub Pages.
+3. **Tag `v*` → Release:** a GitHub Release with `model.json` and `metrics.json` attached.
+4. **Rollback:** Actions → CD → *Run workflow* → enter an older tag (for example `v1.0`).
