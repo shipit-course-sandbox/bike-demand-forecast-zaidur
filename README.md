@@ -27,6 +27,7 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Lee Learner (@zaidur)
   Hoping to learn: how to ship models with CI/CD
   Works on: demand forecasting
+  Favourite Git command: git stash
 
 ## Experiment log
 
