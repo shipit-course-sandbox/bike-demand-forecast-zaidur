@@ -14,7 +14,7 @@ features:
   - weather
 
 model:
-  alpha: 1.0      # regularization strength: larger = simpler model
+  alpha: 3.0      # regularization strength: larger = simpler model
   max_iter: 1000  # solver steps allowed; training fails if it needs more
 
 report:
