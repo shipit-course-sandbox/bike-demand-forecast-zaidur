@@ -19,4 +19,4 @@ model:
 
 report:
   title: Bike Demand Forecast model report
-  decimals: 3
+  decimals: 4
