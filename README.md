@@ -26,6 +26,7 @@ All settings live in `config.yaml`.
 - Alex (ML engineer)
 - Lee Learner (@zaidur)
   Hoping to learn: how to ship models with CI/CD
+  Works on: demand forecasting
 
 ## Experiment log
 
