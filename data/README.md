@@ -31,4 +31,4 @@ Credit: Fanaee-T, H. and Gama, J. (2013), "Event labeling combining ensemble det
 Progress in Artificial Intelligence, doi:10.1007/s13748-013-0040-3. Columns renamed and converted to °C and % for
 this project.
 
-Questions about the data? Ask Alex in the isues tab.
+Questions about the data? Ask Alex in the issues tab.
