@@ -12,6 +12,7 @@ features:
   - year
   - holiday
   - weather
+  - too_hot
 
 model:
   alpha: 1.0      # regularization strength: larger = simpler model
