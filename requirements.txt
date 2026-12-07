@@ -5,3 +5,4 @@ joblib==1.6.0
 pyyaml==6.0.4
 matplotlib==3.11.2
 pytest==9.2.0
+pytest-timeout==2.4.0
