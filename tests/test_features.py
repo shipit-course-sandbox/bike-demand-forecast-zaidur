@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.features import GROUPS, build_features, features_of, holiday, hour_x_daytype, weather
+from src.features import GROUPS, build_features, features_of, holiday, hour, hour_x_daytype, weather
 
 
 def an_hour(**changes):
@@ -59,3 +59,13 @@ def test_december_sets_only_the_december_column():
     features = features_of(an_hour(month=12), ["month"])
     assert features["month_12"] == 1
     assert sum(features.values()) == 1
+
+
+def test_hour_sets_exactly_one_column():
+    for h in range(24):
+        ones = sum(hour(an_hour(hour=h)).values())
+        assert ones == 1, f"hour {h} sets {ones:g} columns"
+
+
+def test_hour_columns_run_from_midnight_to_11_pm():
+    assert list(hour(an_hour())) == [f"hour_{h:02d}" for h in range(24)]

@@ -40,6 +40,11 @@ def hour_x_daytype(row):
     return features
 
 
+def hour(row):
+    """One column per hour of the day, whatever the kind of day."""
+    return {f"hour_{h:02d}": float(row["hour"] == h) for h in HOURS}
+
+
 def month(row):
     """One column per month: the seasons."""
     return {f"month_{m:02d}": float(row["month"] == m) for m in MONTHS}
@@ -66,6 +71,7 @@ def weather(row):
 
 GROUPS = {
     "hour_x_daytype": hour_x_daytype,
+    "hour": hour,
     "month": month,
     "year": year,
     "holiday": holiday,
