@@ -36,6 +36,7 @@ export const GROUPS = {
     features.wind = row.wind;
     return features;
   },
+  too_hot: (row) => ({ temp_c_squared: row.temp_c ** 2 }),
 };
 
 /** All the features of one hour, for the given groups, in a fixed order. */

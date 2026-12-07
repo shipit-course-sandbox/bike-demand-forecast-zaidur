@@ -2,7 +2,7 @@
 
 import pytest
 
-from src.features import GROUPS, build_features, features_of, holiday, hour, hour_x_daytype, weather
+from src.features import GROUPS, build_features, features_of, holiday, hour, hour_x_daytype, too_hot, weather
 
 
 def an_hour(**changes):
@@ -69,3 +69,7 @@ def test_hour_sets_exactly_one_column():
 
 def test_hour_columns_run_from_midnight_to_11_pm():
     assert list(hour(an_hour())) == [f"hour_{h:02d}" for h in range(24)]
+
+
+def test_too_hot_squares_the_temperature():
+    assert too_hot(an_hour(temp_c=30.0)) == {"temp_c_squared": 900.0}

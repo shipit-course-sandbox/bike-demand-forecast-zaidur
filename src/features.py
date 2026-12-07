@@ -73,6 +73,11 @@ def weather(row):
     return features
 
 
+def too_hot(row):
+    """The temperature squared, so the model can learn that people ride less when it's very hot."""
+    return {"temp_c_squared": float(row["temp_c"]) ** 2}
+
+
 GROUPS = {
     "hour_x_daytype": hour_x_daytype,
     "hour": hour,
@@ -80,6 +85,7 @@ GROUPS = {
     "year": year,
     "holiday": holiday,
     "weather": weather,
+    "too_hot": too_hot,
 }
 
 
