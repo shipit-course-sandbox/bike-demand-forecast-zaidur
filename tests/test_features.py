@@ -53,3 +53,9 @@ def test_unknown_group_is_refused():
 def test_feature_table_has_one_row_per_hour():
     table = build_features([an_hour(), an_hour(hour=9)], ["hour_x_daytype", "month"])
     assert table.shape == (2, 48 + 12)
+
+
+def test_december_sets_only_the_december_column():
+    features = features_of(an_hour(month=12), ["month"])
+    assert features["month_12"] == 1
+    assert sum(features.values()) == 1
