@@ -19,7 +19,7 @@ python -m src.train          # train the model
 python -m src.evaluate       # print the metrics
 ```
 
-All settings live in `config.yaml`.
+All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
 ## Team
 
