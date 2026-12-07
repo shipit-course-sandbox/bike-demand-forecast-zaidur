@@ -23,6 +23,20 @@ python -m src.evaluate       # print the metrics
 
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `config.yaml` | All settings: data, features, model, report, quality gate |
+| `src/features.py` | An hour → features (hour of a working day or a day off, month, year, holiday, weather) |
+| `src/train.py` | Trains the model on the earlier hours → `artifacts/model.joblib` |
+| `src/evaluate.py` | Metrics on the later hours → `metrics.json`, `forecast_vs_actual.png`, `report.md`; `--gate` checks the quality gate |
+| `src/predict.py` | Forecasts one hour from the command line |
+| `src/export_model.py` | Exports `model.json` for the web app |
+| `web/` | The web app; `predict.js` repeats the features and the forecast in JavaScript |
+| `tests/` | `pytest` tests, including a Python-vs-JavaScript parity test (needs Node.js) |
+| `.github/workflows/` | `ci.yml` (tests, metrics comment, quality gate), `cd.yml` (deploy to Pages), `release.yml` (release on `v*` tags) |
+
 ## Team
 
 - Alex (ML engineer)
@@ -38,3 +52,10 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried without the holiday group: skill 0.1881, a little worse.
 - Tried alpha 3.0: skill 0.2004, slightly better than the baseline.
 - Tried without the month for a simpler model.
+
+## How CI/CD works
+
+1. **Pull request → CI:** tests, train, evaluate, a comment with the metrics on the PR, then the **quality gate**: the job fails if the skill is below `quality_gate.min_skill`.
+2. **Merge to `main` → CD:** train, export `model.json`, deploy `web/` to GitHub Pages.
+3. **Tag `v*` → Release:** a GitHub Release with `model.json` and `metrics.json` attached.
+4. **Rollback:** Actions → CD → *Run workflow* → enter an older tag (for example `v1.0`).

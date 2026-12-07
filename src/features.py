@@ -3,6 +3,10 @@
 Each feature group below is one function that takes an hour (a row of data/bike_hours.csv) and returns
 {feature name: number}. The `features:` list in config.yaml picks which groups the model uses.
 
+IMPORTANT: web/predict.js repeats exactly these steps in JavaScript so the live app gives the
+same answers as Python. If you change anything here, change predict.js too; tests/test_parity.py
+checks that they agree.
+
 Try it:  python -m src.features "2012-07-06 08:00"
 """
 

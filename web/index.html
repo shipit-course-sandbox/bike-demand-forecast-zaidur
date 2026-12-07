@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike Demand Forecast</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Bike Demand Forecast</h1>
+      <p class="tagline" id="tagline">How busy will the bike-share be? Ask the model.</p>
+    </header>
+
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="visually-hidden">The hour to forecast</h2>
+      <form id="form" class="fields">
+        <label>Day
+          <select id="day">
+            <option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option>
+            <option value="4">Thursday</option><option value="5" selected>Friday</option>
+            <option value="6">Saturday</option><option value="0">Sunday</option>
+          </select>
+        </label>
+        <label>Hour <select id="hour"></select></label>
+        <label>Month <select id="month"></select></label>
+        <label>Weather
+          <select id="weather">
+            <option value="1">Clear</option>
+            <option value="2">Cloudy or misty</option>
+            <option value="3" selected>Light rain</option>
+            <option value="4">Heavy rain</option>
+          </select>
+        </label>
+        <label>Temperature (°C) <input id="temp" type="number" value="12" min="-20" max="45" step="1"></label>
+        <label class="check"><input id="holiday" type="checkbox"> Public holiday</label>
+      </form>
+      <p id="status" class="status">Loading model…</p>
+    </section>
+
+    <section class="card result" id="result" aria-live="polite" hidden>
+      <h2 class="visually-hidden">Forecast</h2>
+      <p class="forecast"><span id="bikes"></span> <span class="unit">bikes</span></p>
+      <p class="when" id="when"></p>
+      <figure class="day-chart">
+        <svg id="chart" viewBox="0 0 480 160" role="img" aria-labelledby="chart-title"></svg>
+        <figcaption id="chart-title">The whole day in the same weather; your hour is highlighted.</figcaption>
+      </figure>
+      <p class="note">A small teaching model (Poisson regression on the calendar and the weather), trained on bike-share
+        data from Washington, D.C., 2011–2012. Treat it as an estimate, not a promise.</p>
+    </section>
+
+    <footer id="footer">Model: loading…</footer>
+  </main>
+
+  <script type="module">
+    import { loadModel, predict } from "./predict.js";
+
+    const $ = (id) => document.getElementById(id);
+    const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+      "October", "November", "December"];
+    const clock = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+    let model;
+
+    $("hour").replaceChildren(...[...Array(24).keys()].map((h) => new Option(clock(h), h, false, h === 8)));
+    $("month").replaceChildren(...MONTH_NAMES.map((name, i) => new Option(name, i + 1, false, i === 5)));
+
+    /** One hour in the same shape as a row of data/bike_hours.csv. */
+    function hourFromForm(hour) {
+      const weekday = Number($("day").value);
+      const holiday = $("holiday").checked ? 1 : 0;
+      return {
+        ...model.defaults,  // the year, humidity and wind the app assumes (see src/predict.py)
+        weekday,
+        working_day: weekday >= 1 && weekday <= 5 && !holiday ? 1 : 0,
+        holiday,
+        hour,
+        month: Number($("month").value),
+        weather: Number($("weather").value),
+        temp_c: Number($("temp").value),
+      };
+    }
+
+    function drawDay(forecasts, selected) {
+      const svgNs = "http://www.w3.org/2000/svg";
+      const top = Math.max(...forecasts, 1);
+      const bars = forecasts.map((bikes, h) => {
+        const height = (bikes / top) * 130;
+        const rect = document.createElementNS(svgNs, "rect");
+        Object.entries({ x: h * 20 + 2, y: 135 - height, width: 16, height, rx: 2 })
+          .forEach(([k, v]) => rect.setAttribute(k, v));
+        rect.setAttribute("class", h === selected ? "bar selected" : "bar");
+        const title = document.createElementNS(svgNs, "title");
+        title.textContent = `${clock(h)}: ≈ ${Math.round(bikes)} bikes`;
+        rect.append(title);
+        return rect;
+      });
+      const labels = [0, 6, 12, 18].map((h) => {
+        const text = document.createElementNS(svgNs, "text");
+        text.setAttribute("x", h * 20 + 2);
+        text.setAttribute("y", 156);
+        text.textContent = clock(h);
+        return text;
+      });
+      $("chart").replaceChildren(...bars, ...labels);
+    }
+
+    function render() {
+      const temp = Number($("temp").value);
+      if ($("temp").value === "" || !Number.isFinite(temp)) {
+        $("status").textContent = "Enter a temperature.";
+        return;
+      }
+      $("status").textContent = "";
+      const selected = Number($("hour").value);
+      const forecasts = [...Array(24).keys()].map((h) => predict(model, hourFromForm(h)));
+      $("bikes").textContent = `≈ ${Math.round(forecasts[selected])}`;
+      $("when").textContent = `${$("day").selectedOptions[0].text} at ${clock(selected)} in ` +
+        `${$("month").selectedOptions[0].text}, ${$("weather").selectedOptions[0].text.toLowerCase()}, ${temp} °C`;
+      drawDay(forecasts, selected);
+      $("result").hidden = false;
+    }
+
+    $("form").addEventListener("input", () => model && render());
+    $("form").addEventListener("submit", (event) => event.preventDefault());
+
+    try {
+      model = await loadModel("model.json");
+      const skill = model.metrics.skill;
+      $("footer").textContent = `Model ${model.version} · ` +
+        (skill === undefined ? "skill n/a" : `${Math.round(skill * 100)}% better than last week's numbers`) +
+        ` · trained ${model.created_utc}`;
+      render();
+    } catch (err) {
+      $("status").textContent = "Could not load the model: " + err.message;
+      $("footer").textContent = "Model: unavailable";
+    }
+  </script>
+</body>
+</html>
