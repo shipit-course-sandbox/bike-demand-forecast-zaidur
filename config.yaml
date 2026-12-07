@@ -11,6 +11,7 @@ features:
   - month
   - year
   - holiday
+  - weather
 
 model:
   alpha: 1.0      # regularization strength: larger = simpler model
