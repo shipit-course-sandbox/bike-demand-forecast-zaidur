@@ -1,5 +1,5 @@
 # CI: runs on every pull request to main (and on main itself, so the README badge shows main's health).
-# Order: tests -> train -> evaluate -> post metrics on the PR.
+# Order: tests -> train -> evaluate -> post metrics on the PR -> quality gate.
 name: CI
 
 on:
@@ -59,3 +59,7 @@ jobs:
           echo "" >> report.md
           echo "📎 [Download forecast_vs_actual.png and metrics.json]($ARTIFACT_URL) · commit \`${HEAD_SHA::7}\`" >> report.md
           gh pr comment "$PR" --body-file report.md --edit-last --create-if-none
+
+      - name: Quality gate
+        id: quality-gate
+        run: python -m src.evaluate --gate
