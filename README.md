@@ -1,6 +1,7 @@
 # Bike Demand Forecast
 
 [![CI](https://github.com/shipit-course-sandbox/bike-demand-forecast-zaidur/actions/workflows/ci.yml/badge.svg)](https://github.com/shipit-course-sandbox/bike-demand-forecast-zaidur/actions/workflows/ci.yml)
+[![CD](https://github.com/shipit-course-sandbox/bike-demand-forecast-zaidur/actions/workflows/cd.yml/badge.svg)](https://github.com/shipit-course-sandbox/bike-demand-forecast-zaidur/actions/workflows/cd.yml)
 
 Bike Demand Forecast is a small machine-learning project that forecasts how many bikes a city's bike-share will rent in
 each hour, from the calendar (hour, day, month, holidays) and the weather. The bike-share team uses forecasts like this
