@@ -25,3 +25,7 @@ All settings live in `config.yaml`.
 
 - Alex (ML engineer)
 - Lee Learner (@zaidur)
+
+## Experiment log
+
+- Baseline: alpha 1.0, five feature groups, skill 0.1969.
