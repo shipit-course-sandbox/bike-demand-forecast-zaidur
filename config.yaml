@@ -8,7 +8,6 @@ data:
 # The feature groups the model learns from (each one is a function in src/features.py).
 features:
   - hour_x_daytype
-  - month
   - year
   - holiday
   - weather
