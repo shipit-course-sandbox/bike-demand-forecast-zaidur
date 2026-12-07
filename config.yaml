@@ -15,7 +15,7 @@ features:
 
 model:
   alpha: 0.5      # regularization strength: larger = simpler model
-  max_iter: 1000  # solver steps allowed; training fails if it needs more
+  max_iter: 5000  # solver steps allowed; training fails if it needs more
 
 report:
   title: Bike Demand Forecast model report
