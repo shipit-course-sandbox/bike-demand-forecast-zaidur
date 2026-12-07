@@ -23,6 +23,20 @@ python -m src.evaluate       # print the metrics
 
 All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `config.yaml` | All settings: data, features, model, report, quality gate |
+| `src/features.py` | An hour → features (hour of a working day or a day off, month, year, holiday, weather) |
+| `src/train.py` | Trains the model on the earlier hours → `artifacts/model.joblib` |
+| `src/evaluate.py` | Metrics on the later hours → `metrics.json`, `forecast_vs_actual.png`, `report.md`; `--gate` checks the quality gate |
+| `src/predict.py` | Forecasts one hour from the command line |
+| `src/export_model.py` | Exports `model.json` for the web app |
+| `web/` | The web app; `predict.js` repeats the features and the forecast in JavaScript |
+| `tests/` | `pytest` tests, including a Python-vs-JavaScript parity test (needs Node.js) |
+| `.github/workflows/` | `ci.yml` (tests, metrics comment, quality gate), `cd.yml` (deploy to Pages), `release.yml` (release on `v*` tags) |
+
 ## Team
 
 - Alex (ML engineer)
