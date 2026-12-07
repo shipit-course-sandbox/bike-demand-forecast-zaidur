@@ -42,7 +42,7 @@ def hour_x_daytype(row):
 
 def hour(row):
     """One column per hour of the day, whatever the kind of day."""
-    return {f"hour_{h:02d}": float(row["hour"] == h) for h in range(1, 25)}
+    return {f"hour_{h:02d}": float(row["hour"] == h) for h in HOURS}
 
 
 def month(row):
