@@ -20,3 +20,6 @@ model:
 report:
   title: Bike Demand Forecast model report
   decimals: 4
+
+quality_gate:
+  min_skill: 0.05  # CI fails unless the model beats "same hour last week" by at least 5%
