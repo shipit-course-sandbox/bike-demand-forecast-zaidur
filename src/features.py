@@ -56,8 +56,8 @@ def year(row):
 
 
 def holiday(row):
-    """1 on a public holiday."""
-    return {"holiday": float(row["holiday"])}
+    """1 on a public holiday or a weekend: either way, most people don't work."""
+    return {"holiday": float(row["holiday"] or row["working_day"] == 0)}
 
 
 def weather(row):
