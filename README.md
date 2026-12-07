@@ -24,3 +24,4 @@ All settings live in `config.yaml`.
 ## Team
 
 - Alex (ML engineer)
+- Lee Learner (@zaidur)
