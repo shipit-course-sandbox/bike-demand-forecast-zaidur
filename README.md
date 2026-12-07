@@ -37,3 +37,4 @@ All settings live in `config.yaml`. Questions? Open an issue on GitHub.
 - Tried alpha 10: skill 0.1738, worse than the baseline.
 - Tried without the holiday group: skill 0.1881, a little worse.
 - Tried alpha 3.0: skill 0.2004, slightly better than the baseline.
+- Tried without the month for a simpler model.
