@@ -29,3 +29,4 @@ All settings live in `config.yaml`.
 ## Experiment log
 
 - Baseline: alpha 1.0, five feature groups, skill 0.1969.
+- Tried alpha 10: skill 0.1738, worse than the baseline.
